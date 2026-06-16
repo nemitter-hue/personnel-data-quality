@@ -100,14 +100,22 @@ export default function Home() {
 
   useEffect(() => {
     async function load() {
-      try {
-        const res = await fetch("/api/issues", { cache: "no-store" });
-        const json = await res.json();
-        setData(json);
-      } finally {
-        setLoading(false);
-      }
+  try {
+    const res = await fetch("/api/issues", { cache: "no-store" });
+
+    if (!res.ok) {
+      throw new Error(`API failed: ${res.status}`);
     }
+
+    const json = await res.json();
+    setData(json);
+  } catch (error) {
+    console.error("Failed to load dashboard", error);
+    setData(null);
+  } finally {
+    setLoading(false);
+  }
+}
 
     load();
   }, []);
