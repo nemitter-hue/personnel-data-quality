@@ -1,7 +1,10 @@
 import { getDirectus } from "@/lib/directus";
 import { analyzePersonnel } from "@/lib/analyzePersonnel";
 
-const PAGE_SIZE = 100;
+const PAGE_SIZE = 50;
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const PERSONNEL_FIELDS = [
   "*",

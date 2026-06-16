@@ -1,9 +1,26 @@
 import { getDirectus } from "@/lib/directus";
 
-export async function GET() {
-  const data = await getDirectus(
-    "/items/Personnel?limit=5&fields=*,Rank.*,Unit.*,Education.*,Education.jhs_certificate.*,Postings.*,Courses.*,Military_Courses.*,Peace_support.*,Seminars_and_Conferences.*,Birth_Cert.*,Passport_Picture.*"
-  );
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
-  return Response.json(data);
+export async function GET() {
+  try {
+    const data = await getDirectus(
+      "/items/Personnel?limit=5&fields=id,Name,Service_Number,Phone,Email"
+    );
+
+    return Response.json({
+      ok: true,
+      count: data.data?.length ?? 0,
+      data: data.data,
+    });
+  } catch (error: any) {
+    return Response.json(
+      {
+        ok: false,
+        message: error.message,
+      },
+      { status: 500 }
+    );
+  }
 }
