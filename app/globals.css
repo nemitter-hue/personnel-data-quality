@@ -19,6 +19,22 @@
   }
 }
 
+.select {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(51 65 85);
+  background: #172235;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(226 232 240);
+}
+
+.action-btn {
+  border-radius: 9999px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  color: white;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
